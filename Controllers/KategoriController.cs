@@ -47,6 +47,7 @@ namespace eTicaret.Controllers
         }
 
 
+        
         //DELETELER
         public IActionResult Delete(int id)
         {
@@ -57,7 +58,7 @@ namespace eTicaret.Controllers
             }
             return View(veri);
         }
-        [HttpPost]
+        [HttpPost]//DELETE DE bile post kullanılmasının sebebi html sadece get ve postu destekliyor.
         public IActionResult Delete(Kategori kategori)
         {
             _context.Kategori.Remove(kategori);
