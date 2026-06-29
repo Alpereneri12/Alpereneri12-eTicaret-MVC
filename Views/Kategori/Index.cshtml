@@ -1,0 +1,23 @@
+﻿@model List<eTicaret.Models.Kategori> //kategori listesi beklediğini söyler
+
+<h2>Kategoriler</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Kategori Adı</th>
+            <th>Kategori Türü</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kategori in Model)
+        {
+            <tr>
+                <td>@kategori.Id</td>
+                <td>@kategori.KategoriAdi</td>
+                <td>@kategori.KategoriTuru</td>
+            </tr>
+        }
+    </tbody>
+</table>
