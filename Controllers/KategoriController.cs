@@ -65,9 +65,6 @@ namespace eTicaret.Controllers
             return RedirectToAction("Index");
         }
 
-
-
-
         //LİSTELEME
         public IActionResult Index()
         {

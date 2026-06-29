@@ -3,15 +3,16 @@
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="mb-0">Kategoriler</h2>
-        <a asp-action="Create" class="btn btn-success">+ Yeni Kategori</a>
+        <a asp-action="Create" class="btn btn-success">+ Yeni Oluştur</a>
     </div>
 
     <table class="table table-hover table-bordered align-middle">
         <thead class="table-dark">
-            <tr
+            <tr>
                 <th>ID</th>
                 <th>Kategori Adı</th>
                 <th>Kategori Türü</th>
+                <th style="width: 180px;">İşlemler</th>
             </tr>
         </thead>
         <tbody>
@@ -21,6 +22,10 @@
                     <td>@kategori.Id</td>
                     <td>@kategori.KategoriAdi</td>
                     <td>@kategori.KategoriTuru</td>
+                    <td>
+                        <a asp-action="Update" asp-route-id="@kategori.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@kategori.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
                 </tr>
             }
         </tbody>
