@@ -1,0 +1,30 @@
+﻿@model eTicaret.Models.Kategori
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Kategori Sil</h4>
+                </div>
+                <div class="card-body">
+                    <p>Bu kategoriyi silmek istediğinize emin misiniz?</p>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">Kategori Adı</dt>
+                        <dd class="col-sm-8">@Model.KategoriAdi</dd>
+
+                        <dt class="col-sm-4">Kategori Türü</dt>
+                        <dd class="col-sm-8">@Model.KategoriTuru</dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
