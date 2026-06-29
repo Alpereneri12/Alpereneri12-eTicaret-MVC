@@ -13,10 +13,60 @@ namespace eTicaret.Controllers
             _context = context;
         }
 
+        //CREATE
+        public IActionResult Create()
+        {
+            //boş formu kategorilerle dolduruyoruz
+            ViewBag.Kategoriler = _context.Kategori.ToList();
+            return View();//boş veri açmaması için yukarıda kategori verilerini view e atıyoruz
+        }
 
+        [HttpPost]
+        public IActionResult Create(Urunler urun)
+        {
+            _context.Urunler.Add(urun);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
 
+        //UPDATELER
+        public IActionResult Update(int id)
+        {
+            ViewBag.Kategoriler = _context.Kategori.ToList();
+            var veri = _context.Urunler.Find(id);
+            if(veri==null)
+            {
+                return NotFound();
+            }
+            return View(veri);
+        }
 
+        [HttpPost]
+        public IActionResult Update(Urunler urun)
+        {
+            _context.Urunler.Update(urun);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
 
+        //DELETELER
+        public IActionResult Delete(int id)
+        {
+            var veri = _context.Urunler.Find(id);
+            if (veri == null)
+            {
+                return NotFound();
+            }
+            return View(veri);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(Urunler urun)
+        {
+            _context.Urunler.Remove(urun);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
 
 
 
