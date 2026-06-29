@@ -1,23 +1,28 @@
-﻿@model List<eTicaret.Models.Kategori> //kategori listesi beklediğini söyler
+﻿@model List<eTicaret.Models.Kategori>
 
-<h2>Kategoriler</h2>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Kategoriler</h2>
+        <a asp-action="Create" class="btn btn-success">+ Yeni Kategori</a>
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Kategori Adı</th>
-            <th>Kategori Türü</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var kategori in Model)
-        {
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark">
             <tr>
-                <td>@kategori.Id</td>
-                <td>@kategori.KategoriAdi</td>
-                <td>@kategori.KategoriTuru</td>
+                <th>ID</th>
+                <th>Kategori Adı</th>
+                <th>Kategori Türü</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var kategori in Model)
+            {
+                <tr>
+                    <td>@kategori.Id</td>
+                    <td>@kategori.KategoriAdi</td>
+                    <td>@kategori.KategoriTuru</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
